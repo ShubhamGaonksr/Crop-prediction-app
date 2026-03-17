@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CropAI — Smart Crop Price Prediction</title>
+  <meta name="description" content="AI-powered crop price prediction and smart selling platform for farmers. Get accurate price forecasts, market comparisons, and selling recommendations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- GSAP -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+<!-- ===================== BACKGROUND ===================== -->
+<div class="bg-gradient"></div>
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+</div>
+<div class="particles" id="particles"></div>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">
+    <div class="nav-logo">🌾</div>
+    <span class="nav-title">CropAI</span>
+  </div>
+  <div class="nav-links">
+    <button class="nav-link active" data-page="landing">Home</button>
+    <button class="nav-link" data-page="dashboard">Predict</button>
+    <button class="nav-link" data-page="results">Results</button>
+    <button class="nav-link" data-page="market">Markets</button>
+    <button class="nav-link" data-page="trends">Trends</button>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mob-link" data-page="landing">Home</button>
+  <button class="mob-link" data-page="dashboard">Predict</button>
+  <button class="mob-link" data-page="results">Results</button>
+  <button class="mob-link" data-page="market">Markets</button>
+  <button class="mob-link" data-page="trends">Trends</button>
+</div>
+
+<!-- ===================== PAGE: LANDING ===================== -->
+<section class="page active" id="page-landing">
+  <div class="hero-container">
+
+    <!-- Badge -->
+    <div class="hero-badge gsap-fadein">
+      <span class="badge-dot"></span>
+      <span>AI-Powered Crop Intelligence</span>
+    </div>
+
+    <!-- Headline -->
+    <h1 class="hero-headline gsap-fadein">
+      <span class="line">Predict Smarter.</span>
+      <span class="line gradient-text">Sell Smarter.</span>
+      <span class="line">Earn More.</span>
+    </h1>
+
+    <p class="hero-sub gsap-fadein">
+      Harness cutting-edge AI to forecast crop prices, compare mandis, and get real-time selling recommendations — designed for India's farmers.
+    </p>
+
+    <!-- CTA Buttons -->
+    <div class="hero-cta gsap-fadein">
+      <button class="btn-primary ripple" data-page="dashboard">
+        <span class="btn-icon">📊</span> Predict Crop Price
+      </button>
+      <button class="btn-secondary ripple" data-page="market">
+        <span class="btn-icon">🏪</span> Smart Selling
+      </button>
+    </div>
+
+    <!-- Stats row -->
+    <div class="hero-stats gsap-fadein">
+      <div class="stat-card glass-card">
+        <div class="stat-num" data-count="98">0</div>
+        <div class="stat-unit">%</div>
+        <div class="stat-label">Accuracy</div>
+      </div>
+      <div class="stat-card glass-card">
+        <div class="stat-num" data-count="500">0</div>
+        <div class="stat-unit">+</div>
+        <div class="stat-label">Mandis</div>
+      </div>
+      <div class="stat-card glass-card">
+        <div class="stat-num" data-count="50">0</div>
+        <div class="stat-unit">+</div>
+        <div class="stat-label">Crops</div>
+      </div>
+      <div class="stat-card glass-card">
+        <div class="stat-num" data-count="2">0</div>
+        <div class="stat-unit">L+</div>
+        <div class="stat-label">Farmers</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Floating glass cards decoration -->
+  <div class="floating-cards">
+    <div class="float-card fc-1 glass-card animate-float">
+      <div class="fc-icon">🌽</div>
+      <div class="fc-info">
+        <div class="fc-name">Maize</div>
+        <div class="fc-price green">₹2,140 <span>↑ 4.2%</span></div>
+      </div>
+    </div>
+    <div class="float-card fc-2 glass-card animate-float-slow">
+      <div class="fc-icon">🌾</div>
+      <div class="fc-info">
+        <div class="fc-name">Wheat</div>
+        <div class="fc-price red">₹2,015 <span>↓ 1.1%</span></div>
+      </div>
+    </div>
+    <div class="float-card fc-3 glass-card animate-float">
+      <div class="fc-icon">🍅</div>
+      <div class="fc-info">
+        <div class="fc-name">Tomato</div>
+        <div class="fc-price green">₹3,560 <span>↑ 8.7%</span></div>
+      </div>
+    </div>
+    <div class="float-card fc-4 glass-card animate-float-slow">
+      <div class="fc-icon">🧅</div>
+      <div class="fc-info">
+        <div class="fc-name">Onion</div>
+        <div class="fc-price yellow">₹1,820 <span>→ 0.3%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature cards -->
+  <div class="features-section">
+    <h2 class="section-title gsap-fadein">Why Choose <span class="gradient-text">CropAI?</span></h2>
+    <div class="features-grid">
+      <div class="feature-card glass-card gsap-fadein hover-lift">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Price Forecast</h3>
+        <p>7-day ahead predictions using advanced ML models trained on historical mandi data.</p>
+      </div>
+      <div class="feature-card glass-card gsap-fadein hover-lift">
+        <div class="feature-icon">📍</div>
+        <h3>Local Market Data</h3>
+        <p>Real-time prices from 500+ mandis across India. Find the best deal near you.</p>
+      </div>
+      <div class="feature-card glass-card gsap-fadein hover-lift">
+        <div class="feature-icon">💡</div>
+        <h3>Smart Sell Advice</h3>
+        <p>AI-driven recommendations: sell today or wait — based on trend analysis.</p>
+      </div>
+      <div class="feature-card glass-card gsap-fadein hover-lift">
+        <div class="feature-icon">📱</div>
+        <h3>Mobile Friendly</h3>
+        <p>Fully optimised for any device. Use on your phone, anywhere, anytime.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PAGE: DASHBOARD ===================== -->
+<section class="page" id="page-dashboard">
+  <div class="page-header gsap-fadein">
+    <h1>Prediction <span class="gradient-text">Dashboard</span></h1>
+    <p>Enter crop details to get AI-powered price forecasts</p>
+  </div>
+
+  <div class="dashboard-grid">
+    <!-- Main Form Card -->
+    <div class="form-card glass-card gsap-fadein">
+      <div class="form-header">
+        <span class="form-icon">🌱</span>
+        <h2>New Prediction</h2>
+      </div>
+      <form id="predictionForm" class="pred-form">
+        <div class="form-group">
+          <label class="form-label">Crop Name</label>
+          <div class="select-wrapper">
+            <select class="form-select" id="cropSelect" required>
+              <option value="">Select crop...</option>
+              <option value="wheat">🌾 Wheat</option>
+              <option value="rice">🍚 Rice</option>
+              <option value="maize">🌽 Maize</option>
+              <option value="tomato">🍅 Tomato</option>
+              <option value="onion">🧅 Onion</option>
+              <option value="potato">🥔 Potato</option>
+              <option value="soybean">🫘 Soybean</option>
+              <option value="cotton">🌿 Cotton</option>
+              <option value="sugarcane">🎋 Sugarcane</option>
+              <option value="mustard">🌼 Mustard</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Location / Mandi</label>
+          <div class="input-wrapper">
+            <span class="input-icon">📍</span>
+            <input type="text" class="form-input" id="locationInput" placeholder="e.g. Nashik, Maharashtra" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Quantity (Quintals)</label>
+            <div class="input-wrapper">
+              <span class="input-icon">⚖️</span>
+              <input type="number" class="form-input" id="quantityInput" placeholder="e.g. 50" min="1" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Harvest Date</label>
+            <div class="input-wrapper">
+              <span class="input-icon">📅</span>
+              <input type="date" class="form-input" id="dateInput" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Soil Type</label>
+          <div class="select-wrapper">
+            <select class="form-select" id="soilSelect">
+              <option value="">Select soil type...</option>
+              <option value="alluvial">Alluvial Soil</option>
+              <option value="black">Black Soil</option>
+              <option value="red">Red Soil</option>
+              <option value="laterite">Laterite Soil</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary btn-full ripple" id="predictBtn">
+          <span id="btnText">🔮 Generate Prediction</span>
+          <div class="btn-loader hidden" id="btnLoader">
+            <div class="loader-dot"></div>
+            <div class="loader-dot"></div>
+            <div class="loader-dot"></div>
+          </div>
+        </button>
+      </form>
+    </div>
+
+    <!-- Side Info Cards -->
+    <div class="dashboard-side">
+      <div class="info-card glass-card gsap-fadein hover-lift">
+        <div class="info-icon">📈</div>
+        <h3>Today's Market</h3>
+        <div class="market-quick">
+          <div class="mq-row"><span>Wheat</span><span class="green">₹2,180/q</span></div>
+          <div class="mq-row"><span>Rice</span><span class="green">₹3,420/q</span></div>
+          <div class="mq-row"><span>Maize</span><span class="red">₹2,050/q</span></div>
+          <div class="mq-row"><span>Tomato</span><span class="green">₹3,660/q</span></div>
+          <div class="mq-row"><span>Onion</span><span class="yellow">₹1,790/q</span></div>
+        </div>
+      </div>
+
+      <div class="info-card glass-card gsap-fadein hover-lift">
+        <div class="info-icon">🌦️</div>
+        <h3>Weather Insight</h3>
+        <p class="info-text">Current conditions in Maharashtra show moderate rainfall — favorable for Rabi crops. Wheat prices expected to stabilise.</p>
+        <div class="weather-tags">
+          <span class="tag">26°C</span>
+          <span class="tag">Moderate Rain</span>
+          <span class="tag">Bullish</span>
+        </div>
+      </div>
+
+      <div class="info-card glass-card gsap-fadein hover-lift">
+        <div class="info-icon">🏆</div>
+        <h3>Top Mandi Today</h3>
+        <div class="top-mandi">
+          <div class="mandi-badge">🥇 Azadpur, Delhi</div>
+          <div class="mandi-badge">🥈 Vashi, Mumbai</div>
+          <div class="mandi-badge">🥉 Koyambedu, Chennai</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PAGE: RESULTS ===================== -->
+<section class="page" id="page-results">
+  <div class="page-header gsap-fadein">
+    <h1>Prediction <span class="gradient-text">Results</span></h1>
+    <p id="resultsSubtitle">Showing AI forecast for your crop</p>
+  </div>
+
+  <!-- Recommendation Card -->
+  <div class="recommendation-card glass-card gsap-fadein" id="recommendationCard">
+    <div class="rec-left">
+      <div class="rec-icon pulse-anim" id="recIcon">💡</div>
+      <div class="rec-content">
+        <h2 class="rec-title" id="recTitle">Smart Recommendation</h2>
+        <p class="rec-desc" id="recDesc">Loading your personalised selling advice...</p>
+      </div>
+    </div>
+    <div class="rec-badge" id="recBadge">—</div>
+  </div>
+
+  <!-- 7-Day Price Cards -->
+  <div class="results-price-row gsap-fadein" id="priceCards">
+    <!-- Dynamically generated -->
+  </div>
+
+  <!-- Chart -->
+  <div class="chart-card glass-card gsap-fadein">
+    <div class="chart-header">
+      <h3>📉 7-Day Price Forecast</h3>
+      <div class="chart-legend">
+        <span class="legend-dot green-dot"></span> Predicted Price
+        <span class="legend-dot blue-dot ml"></span> Confidence Band
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="predictionChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-card glass-card gsap-fadein">
+    <h3>📋 Detailed Forecast Table</h3>
+    <div class="table-wrap">
+      <table class="pred-table" id="predTable">
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Date</th>
+            <th>Min Price</th>
+            <th>Max Price</th>
+            <th>Predicted</th>
+            <th>Change</th>
+          </tr>
+        </thead>
+        <tbody id="predTableBody">
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PAGE: MARKET ===================== -->
+<section class="page" id="page-market">
+  <div class="page-header gsap-fadein">
+    <h1>Market <span class="gradient-text">Comparison</span></h1>
+    <p>Compare prices across India's top mandis in real time</p>
+  </div>
+
+  <!-- Filter Row -->
+  <div class="filter-row glass-card gsap-fadein">
+    <div class="filter-item">
+      <label>Crop</label>
+      <select class="form-select" id="marketCropFilter">
+        <option value="wheat">🌾 Wheat</option>
+        <option value="rice">🍚 Rice</option>
+        <option value="tomato">🍅 Tomato</option>
+        <option value="onion">🧅 Onion</option>
+        <option value="maize">🌽 Maize</option>
+      </select>
+    </div>
+    <div class="filter-item">
+      <label>State</label>
+      <select class="form-select" id="marketStateFilter">
+        <option value="all">All States</option>
+        <option value="mh">Maharashtra</option>
+        <option value="up">Uttar Pradesh</option>
+        <option value="pb">Punjab</option>
+        <option value="rj">Rajasthan</option>
+      </select>
+    </div>
+    <button class="btn-primary ripple" id="refreshMarket">🔄 Refresh</button>
+  </div>
+
+  <!-- Best Market Banner -->
+  <div class="best-market-banner glass-card gsap-fadein">
+    <div class="bm-left">
+      <span class="bm-crown">👑</span>
+      <div>
+        <div class="bm-label">Best Market Today</div>
+        <div class="bm-name" id="bestMandiName">Azadpur Mandi, Delhi</div>
+      </div>
+    </div>
+    <div class="bm-right">
+      <div class="bm-price" id="bestMandiPrice">₹2,380/q</div>
+      <div class="bm-change green">↑ 5.2% vs avg</div>
+    </div>
+  </div>
+
+  <!-- Mandi Cards Grid -->
+  <div class="mandi-grid" id="mandiGrid">
+    <!-- Dynamically generated -->
+  </div>
+</section>
+
+<!-- ===================== PAGE: TRENDS ===================== -->
+<section class="page" id="page-trends">
+  <div class="page-header gsap-fadein">
+    <h1>Price <span class="gradient-text">Trends</span></h1>
+    <p>Explore 30-day historical price movements</p>
+  </div>
+
+  <!-- Controls -->
+  <div class="trend-controls glass-card gsap-fadein">
+    <div class="filter-item">
+      <label>Crop</label>
+      <select class="form-select" id="trendCrop">
+        <option value="wheat">🌾 Wheat</option>
+        <option value="rice">🍚 Rice</option>
+        <option value="tomato">🍅 Tomato</option>
+        <option value="onion">🧅 Onion</option>
+        <option value="maize">🌽 Maize</option>
+      </select>
+    </div>
+    <div class="filter-item">
+      <label>Period</label>
+      <select class="form-select" id="trendPeriod">
+        <option value="7">Last 7 Days</option>
+        <option value="30" selected>Last 30 Days</option>
+        <option value="90">Last 90 Days</option>
+      </select>
+    </div>
+    <div class="chart-type-btns">
+      <button class="chart-btn active" id="lineBtn" onclick="setTrendType('line')">📈 Line</button>
+      <button class="chart-btn" id="barBtn" onclick="setTrendType('bar')">📊 Bar</button>
+    </div>
+  </div>
+
+  <!-- Trend Summary Cards -->
+  <div class="trend-summary gsap-fadein">
+    <div class="tscard glass-card hover-lift">
+      <div class="ts-label">Avg Price (30d)</div>
+      <div class="ts-value" id="trendAvg">₹2,140</div>
+    </div>
+    <div class="tscard glass-card hover-lift">
+      <div class="ts-label">Peak Price</div>
+      <div class="ts-value green" id="trendPeak">₹2,620</div>
+    </div>
+    <div class="tscard glass-card hover-lift">
+      <div class="ts-label">Lowest Price</div>
+      <div class="ts-value red" id="trendLow">₹1,840</div>
+    </div>
+    <div class="tscard glass-card hover-lift">
+      <div class="ts-label">30d Change</div>
+      <div class="ts-value green" id="trendChange">+12.4%</div>
+    </div>
+  </div>
+
+  <!-- Trend Chart -->
+  <div class="chart-card glass-card gsap-fadein">
+    <div class="chart-header">
+      <h3>📈 Price Trend</h3>
+    </div>
+    <div class="chart-wrap chart-wrap-lg">
+      <canvas id="trendChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Volatility bar -->
+  <div class="vol-card glass-card gsap-fadein">
+    <h3>Market Volatility Index</h3>
+    <div class="vol-bars" id="volBars">
+      <!-- Dynamically rendered -->
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script src="app.js"></script>
+</body>
+</html>
